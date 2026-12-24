@@ -49,7 +49,7 @@ jobs:
        
       - name: Run Monitor
         run: |
-          mv proxies.txt good/proxies.txt
+          
           cd good
           chmod +x safari
           echo "1.1.1.1:80" > proxy,txt
