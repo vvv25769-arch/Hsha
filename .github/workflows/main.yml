@@ -46,19 +46,13 @@ jobs:
         run: |
           pip install requests
 
-      - name: Fetch proxies
-        env:
-          PROXY_API_KEY: ${{ secrets.PROXY_API_KEY }}
-        run: |
-          curl "https://console.proxypool.us/api/extract?key=${PROXY_API_KEY}" -o proxy,txt
-
+       
       - name: Run Monitor
         run: |
           mv proxies.txt good/proxies.txt
           cd good
           chmod +x safari
-          curl "https://console.proxypool.us/api/extract?key=${PROXY_API_KEY}" -o proxy,txt
-
+          echo "1.1.1.1:80" > proxy.txt
           ulimit -n 65535
           timeout 2h python m.py
         env:
